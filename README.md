@@ -1,6 +1,3 @@
-Here is the completely rewritten, professional `README.md` that incorporates all the functionality we built—including the modular exports, optional features, and the advanced usage examples.
-
----
 
 # pdf-service
 
