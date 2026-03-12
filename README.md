@@ -147,8 +147,9 @@ const options = {
   headerText: "Customer Copy",
   footerText: "Thank you for shopping at Evara!"
 };
----
 
+```
+---
 ## 🤝 Contributing
 
 Contributions are welcome! Please open an issue or submit a pull request on GitHub.
