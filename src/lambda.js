@@ -15,7 +15,7 @@ export const generatePdfFromHtml = async (
     const page = await browser.newPage();
     await page.setContent(html, { waitUntil: "domcontentloaded" });
     await page.emulateMedia({ media: "screen" });
-    await page.waitForLoadState("networkidle", { timeout: 15000 });
+    await page.evaluate(() => document.fonts.ready);
 
     const defaultFooter = `
       <div style="font-size: 10px; width: 100%; display: flex; justify-content: space-between; padding: 0 20px; color: #bbb; font-family: Arial, sans-serif;">
