@@ -17,20 +17,33 @@ export const generatePdfFromHtml = async (
     await page.emulateMedia({ media: "screen" });
     await page.waitForLoadState("networkidle", { timeout: 15000 });
 
-    const hasHeaderFooter = !!(
-      options.headerTemplate || options.footerTemplate
-    );
+    const defaultFooter = `
+      <div style="font-size: 10px; width: 100%; display: flex; justify-content: space-between; padding: 0 20px; color: #bbb; font-family: Arial, sans-serif;">
+        <div>${options.footerText || `Generated on ${new Date().toLocaleDateString("en-GB")}`}</div> 
+        <div>Page <span class="pageNumber"></span> of <span class="totalPages"></span></div>
+      </div>`;
+
+    const defaultHeader = `
+      <div style="font-size: 10px; width: 100%; text-align: right; padding: 0 20px; color: #bbb; font-family: Arial, sans-serif;">
+        ${options.headerText || ""}
+      </div>`;
+
+    // Logic:
+    // 1. If user explicitly sets displayHeaderFooter to false, hide it.
+    // 2. Otherwise, if they provide a template, text, OR we use our defaults, show it.
+
+    const displayHeaderFooter = options.displayHeaderFooter !== false;
 
     const pdfBuffer = await page.pdf({
       format: options.format || "A4",
       printBackground: true,
-      displayHeaderFooter: hasHeaderFooter,
-      headerTemplate: options.headerTemplate || "<div></div>",
-      footerTemplate: options.footerTemplate || "<div></div>",
+      displayHeaderFooter: displayHeaderFooter,
+      headerTemplate: options.headerTemplate || defaultHeader,
+      footerTemplate: options.footerTemplate || defaultFooter,
       margin: options.margin || {
-        top: "20px",
+        top: "40px",
         right: "20px",
-        bottom: "20px",
+        bottom: "60px",
         left: "20px",
       },
       ...options,
@@ -38,6 +51,6 @@ export const generatePdfFromHtml = async (
 
     return pdfBuffer;
   } finally {
-    if (browser) await browser.close();
+    if (browser && browser.isConnected()) await browser.close();
   }
 };
