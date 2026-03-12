@@ -129,6 +129,24 @@ const pdfOptions = {
 | `footerTemplate` | `HTML` | `none` | HTML for footer. Automatically enables `displayHeaderFooter`. |
 | `margin` | `object` | `20px all` | Object with `top`, `bottom`, `left`, `right`. |
 
+### 📑 Header & Footer System
+
+The library provides a professional, pre-styled footer by default (includes Date and Page Numbers).
+
+| Option | Type | Description |
+| :--- | :--- | :--- |
+| `displayHeaderFooter` | `boolean` | Set to `false` to hide all headers/footers. Default: `true`. |
+| `footerText` | `string` | Replaces the "Generated on..." text in the default footer. |
+| `headerText` | `string` | Adds simple text to the top-right of every page. |
+| `footerTemplate` | `HTML` | Overrides the entire default footer with your own HTML. |
+| `headerTemplate` | `HTML` | Overrides the entire default header with your own HTML. |
+
+**Example: Simple custom text with default styles**
+```javascript
+const options = {
+  headerText: "Customer Copy",
+  footerText: "Thank you for shopping at Evara!"
+};
 ---
 
 ## 🤝 Contributing
