@@ -40,7 +40,7 @@ npm install evara-pdf-service
 Use `prepareHtmlForPdf` to capture your component.
 
 ```javascript
-import { prepareHtmlForPdf } from 'evara-pdf-service/client';
+import { prepareHtmlForPdf } from 'pdf-service/client';
 
 const handleDownload = async () => {
   // Capture element. Watermark is optional.
@@ -64,7 +64,7 @@ const handleDownload = async () => {
 Use `generatePdfFromHtml` to render the buffer.
 
 ```javascript
-import { generatePdfFromHtml } from 'evara-pdf-service/lambda';
+import { generatePdfFromHtml } from 'pdf-service/lambda';
 import chromium from "@sparticuz/chromium";
 import { chromium as playwright } from "playwright-core";
 
